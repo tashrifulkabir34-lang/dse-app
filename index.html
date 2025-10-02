@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>CodePen - A Pen by Tasriful Kabir</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSE Portfolio Insights</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Login Page Styles */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            max-width: 375px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .login-header h1 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-text h2 {
+            margin: 0 0 8px 0;
+            font-size: 20px;
+            color: #1e293b;
+        }
+
+        .welcome-text p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .access-code-input {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .code-digit {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .code-digit:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .code-digit.filled {
+            background: #f0f9ff;
+            border-color: #2563eb;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .login-button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 20px;
+            border: 1px solid #fecaca;
+            display: none;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 20px;
+            border: 1px solid #bbf7d0;
+            display: none;
+        }
+
+        .client-info {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .client-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .client-details {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .proceed-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+        }
+
+        .proceed-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.3);
+        }
+
+        .help-text {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .help-text p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0 0 8px 0;
+        }
+
+        .demo-codes {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .demo-codes h4 {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            color: #92400e;
+            font-weight: 600;
+        }
+
+        .demo-codes ul {
+            margin: 0;
+            padding-left: 16px;
+            color: #92400e;
+            font-size: 12px;
+        }
+
+        .demo-codes li {
+            margin-bottom: 4px;
+        }
+
+        /* App Dashboard Styles */
+        .app-container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .market-summary {
+            background: #f8fafc;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .market-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .market-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .market-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .market-value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .positive { color: #10b981; }
+        .negative { color: #ef4444; }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .portfolio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-value {
+            font-weight: 700;
+            font-size: 16px;
+            color: #059669;
+        }
+
+        .stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .stock-item:last-child {
+            border-bottom: none;
+        }
+
+        .stock-info {
+            flex: 1;
+        }
+
+        .stock-symbol {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        .stock-name {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .stock-details {
+            text-align: right;
+        }
+
+        .stock-price {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .stock-change {
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .recommendation-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .buy { background: #dcfce7; color: #166534; }
+        .sell { background: #fee2e2; color: #991b1b; }
+        .hold { background: #fef3c7; color: #92400e; }
+
+        .insights-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .insights-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .insight-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .insight-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .insight-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 6px 12px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-chip.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">DSE</div>
+                <h1>Portfolio Insights</h1>
+                <p>Dhaka Stock Exchange</p>
+            </div>
+
+            <div class="form-container">
+                <div class="welcome-text">
+                    <h2>Client Access</h2>
+                    <p>Enter your 6-digit access code to view portfolio insights</p>
+                </div>
+
+                <div class="access-code-input">
+                    <input type="text" class="code-digit" maxlength="1" oninput="handleInput(this, 0)" onkeydown="handleKeyDown(event, 0)">
+                    <input type="text" class="code-digit" maxlength="1" oninput="handleInput(this, 1)" onkeydown="handleKeyDown(event, 1)">
+                    <input type="text" class="code-digit" maxlength="1" oninput="handleInput(this, 2)" onkeydown="handleKeyDown(event, 2)">
+                    <input type="text" class="code-digit" maxlength="1" oninput="handleInput(this, 3)" onkeydown="handleKeyDown(event, 3)">
+                    <input type="text" class="code-digit" maxlength="1" oninput="handleInput(this, 4)" onkeydown="handleKeyDown(event, 4)">
+                    <input type="text" class="code-digit" maxlength="1" oninput="handleInput(this, 5)" onkeydown="handleKeyDown(event, 5)">
+                </div>
+
+                <button class="login-button" onclick="verifyCode()" disabled>Verify Access Code</button>
+
+                <div class="error-message" id="error-message">
+                    Invalid access code. Please try again.
+                </div>
+
+                <div class="success-message" id="success-message">
+                    Access code verified successfully!
+                </div>
+
+                <div class="client-info" id="client-info">
+                    <div class="client-name" id="client-name-display"></div>
+                    <div class="client-details" id="client-details-display"></div>
+                    <button class="proceed-button" onclick="proceedToApp()">Access Portfolio Dashboard</button>
+                </div>
+
+                <div class="help-text">
+                    <p>Need help accessing your account?</p>
+                    <p>Contact your relationship manager</p>
+                    
+                    <div class="demo-codes">
+                        <h4>Demo Access Codes:</h4>
+                        <ul>
+                            <li>123456 - AL Muntaha Trading (High Value)</li>
+                            <li>789012 - Tech Ventures Ltd (Growth)</li>
+                            <li>345678 - Dividend Focus Fund</li>
+                            <li>901234 - Institutional Portfolio</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Dashboard -->
+    <div class="app-container" id="app-container">
+        <div class="header">
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <h1>DSE Portfolio Insights</h1>
+            <p id="current-client">Track High-Profile Client Portfolios</p>
+        </div>
+
+        <div class="market-summary">
+            <div class="market-item">
+                <span class="market-label">DSEX Index</span>
+                <span class="market-value positive">6,247.82 (+1.2%)</span>
+            </div>
+            <div class="market-item">
+                <span class="market-label">Market Cap</span>
+                <span class="market-value">৳5.8T</span>
+            </div>
+            <div class="market-item">
+                <span class="market-label">Volume</span>
+                <span class="market-value">৳12.4B</span>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('portfolios')">Portfolios</button>
+            <button class="nav-tab" onclick="showTab('insights')">Insights</button>
+            <button class="nav-tab" onclick="showTab('recommendations')">Recommendations</button>
+        </div>
+
+        <div class="content">
+            <div id="portfolios-tab">
+                <input type="text" class="search-bar" placeholder="Search client portfolios..." onkeyup="filterPortfolios(this.value)">
+                
+                <div class="filter-chips">
+                    <span class="filter-chip active" onclick="filterByValue('all')">All</span>
+                    <span class="filter-chip" onclick="filterByValue('high')">High Value</span>
+                    <span class="filter-chip" onclick="filterByValue('growth')">Growth</span>
+                    <span class="filter-chip" onclick="filterByValue('dividend')">Dividend</span>
+                </div>
+
+                <div class="portfolio-card" data-category="high">
+                    <div class="portfolio-header">
+                        <span class="client-name">AL Muntaha Trading</span>
+                        <span class="portfolio-value">৳45.2M</span>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">SQURPHARMA</div>
+                            <div class="stock-name">Square Pharmaceuticals</div>
+                        </div>
+                        <div class="stock-details">
+                            <div class="stock-price positive">৳245.50</div>
+                            <div class="stock-change positive">+2.1%</div>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">BEXIMCO</div>
+                            <div class="stock-name">Beximco Pharmaceuticals</div>
+                        </div>
+                        <div class="stock-details">
+                            <div class="stock-price negative">৳89.75</div>
+                            <div class="stock-change negative">-1.5%</div>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">GRAMEENPHONE</div>
+                            <div class="stock-name">Grameenphone Ltd</div>
+                        </div>
+                        <div class="stock-details">
+                            <div class="stock-price positive">৳312.25</div>
+                            <div class="stock-change positive">+0.8%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" data-category="growth">
+                    <div class="portfolio-header">
+                        <span class="client-name">Tech Ventures Ltd</span>
+                        <span class="portfolio-value">৳28.7M</span>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">BATBC</div>
+                            <div class="stock-name">British American Tobacco</div>
+                        </div>
+                        <div class="stock-details">
+                            <div class="stock-price positive">৳485.00</div>
+                            <div class="stock-change positive">+3.2%</div>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">LHBL</div>
+                            <div class="stock-name">LafargeHolcim Bangladesh</div>
+                        </div>
+                        <div class="stock-details">
+                            <div class="stock-price positive">৳67.80</div>
+                            <div class="stock-change positive">+1.9%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card" data-category="dividend">
+                    <div class="portfolio-header">
+                        <span class="client-name">Dividend Focus Fund</span>
+                        <span class="portfolio-value">৳19.3M</span>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">CITYBANK</div>
+                            <div class="stock-name">City Bank Limited</div>
+                        </div>
+                        <div class="stock-details">
+                            <div class="stock-price positive">৳28.45</div>
+                            <div class="stock-change positive">+0.5%</div>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">ISLAMIBANK</div>
+                            <div class="stock-name">Islami Bank Bangladesh</div>
+                        </div>
+                        <div class="stock-details">
+                            <div class="stock-price negative">৳42.10</div>
+                            <div class="stock-change negative">-0.3%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="insights-tab" class="hidden">
+                <div class="insights-card">
+                    <div class="insights-title">Market Insights</div>
+                    <div class="insight-item">
+                        <div class="insight-text">Pharmaceutical sector showing strong momentum with 15% average growth this quarter</div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-text">Banking stocks underperforming due to regulatory changes, down 8% this month</div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-text">Telecom sector remains stable with consistent dividend yields above 6%</div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-header">
+                        <span class="client-name">Trending Moves</span>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">Most Bought</div>
+                            <div class="stock-name">SQURPHARMA - 12 clients added</div>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">Most Sold</div>
+                            <div class="stock-name">BEXIMCO - 8 clients reduced</div>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">Hot Pick</div>
+                            <div class="stock-name">BATBC - 67% of top clients hold</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="recommendations-tab" class="hidden">
+                <div class="portfolio-card">
+                    <div class="portfolio-header">
+                        <span class="client-name">AI-Powered Recommendations</span>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">SQURPHARMA</div>
+                            <div class="stock-name">Strong Buy - Target ৳280</div>
+                        </div>
+                        <div class="stock-details">
+                            <span class="recommendation-badge buy">Buy</span>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">BEXIMCO</div>
+                            <div class="stock-name">Sell - Regulatory concerns</div>
+                        </div>
+                        <div class="stock-details">
+                            <span class="recommendation-badge sell">Sell</span>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">GRAMEENPHONE</div>
+                            <div class="stock-name">Hold - Stable dividend play</div>
+                        </div>
+                        <div class="stock-details">
+                            <span class="recommendation-badge hold">Hold</span>
+                        </div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <div class="stock-symbol">BATBC</div>
+                            <div class="stock-name">Buy - Earnings momentum</div>
+                        </div>
+                        <div class="stock-details">
+                            <span class="recommendation-badge buy">Buy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insights-card">
+                    <div class="insights-title">Weekly Forecast</div>
+                    <div class="insight-item">
+                        <div class="insight-text">DSEX expected to test 6,400 resistance level with pharmaceutical sector leading</div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-text">Banking sector may see volatility due to upcoming policy announcements</div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-text">Cement and steel stocks positioned for infrastructure spending boost</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const validCodes = {
+            '123456': {
+                name: 'AL Muntaha Trading',
+                details: 'High-value portfolio focused on blue-chip stocks\nPortfolio Value: ৳45.2M\nRisk Level: Moderate'
+            },
+            '789012': {
+                name: 'Tech Ventures Ltd',
+                details: 'Growth-oriented technology and emerging sector investments\nPortfolio Value: ৳28.7M\nRisk Level: High'
+            },
+            '345678': {
+                name: 'Dividend Focus Fund',
+                details: 'Conservative dividend-paying stock portfolio\nPortfolio Value: ৳19.3M\nRisk Level: Low'
+            },
+            '901234': {
+                name: 'Institutional Portfolio',
+                details: 'Diversified institutional investment portfolio\nPortfolio Value: ৳67.8M\nRisk Level: Moderate-High'
+            }
+        };
+
+        let currentCode = '';
+        let currentClient = '';
+
+        // Login functionality
+        function handleInput(input, index) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+            
+            if (input.value) {
+                input.classList.add('filled');
+                if (index < 5) {
+                    document.querySelectorAll('.code-digit')[index + 1].focus();
+                }
+            } else {
+                input.classList.remove('filled');
+            }
+            
+            updateCode();
+        }
+
+        function handleKeyDown(event, index) {
+            if (event.key === 'Backspace' && !event.target.value && index > 0) {
+                document.querySelectorAll('.code-digit')[index - 1].focus();
+            }
+            
+            if (event.key === 'v' && (event.ctrlKey || event.metaKey)) {
+                setTimeout(() => {
+                    const pastedText = event.target.value;
+                    if (pastedText.length >= 6) {
+                        const digits = pastedText.substring(0, 6).split('');
+                        const inputs = document.querySelectorAll('.code-digit');
+                        digits.forEach((digit, i) => {
+                            if (inputs[i]) {
+                                inputs[i].value = digit;
+                                inputs[i].classList.add('filled');
+                            }
+                        });
+                        updateCode();
+                    }
+                }, 10);
+            }
+        }
+
+        function updateCode() {
+            const inputs = document.querySelectorAll('.code-digit');
+            currentCode = Array.from(inputs).map(input => input.value).join('');
+            
+            const loginButton = document.querySelector('.login-button');
+            loginButton.disabled = currentCode.length !== 6;
+            
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('client-info').style.display = 'none';
+        }
+
+        function verifyCode() {
+            const errorMessage = document.getElementById('error-message');
+            const successMessage = document.getElementById('success-message');
+            const clientInfo = document.getElementById('client-info');
+            
+            if (validCodes[currentCode]) {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                setTimeout(() => {
+                    const client = validCodes[currentCode];
+                    document.getElementById('client-name-display').textContent = client.name;
+                    document.getElementById('client-details-display').textContent = client.details;
+                    clientInfo.style.display = 'block';
+                    successMessage.style.display = 'none';
+                    currentClient = client.name;
+                }, 1500);
+                
+            } else {
+                successMessage.style.display = 'none';
+                clientInfo.style.display = 'none';
+                errorMessage.style.display = 'block';
+                
+                const inputs = document.querySelectorAll('.code-digit');
+                inputs.forEach(input => {
+                    input.value = '';
+                    input.classList.remove('filled');
+                    input.style.animation = 'shake 0.5s ease-in-out';
+                });
+                
+                setTimeout(() => {
+                    inputs.forEach(input => {
+                        input.style.animation = '';
+                    });
+                    inputs[0].focus();
+                }, 500);
+                
+                currentCode = '';
+                document.querySelector('.login-button').disabled = true;
+            }
+        }
+
+        function proceedToApp() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+            document.getElementById('current-client').textContent = `Welcome, ${currentClient}`;
+        }
+
+        function logout() {
+            document.getElementById('app-container').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+            
+            // Reset login form
+            const inputs = document.querySelectorAll('.code-digit');
+            inputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('filled');
+            });
+            currentCode = '';
+            document.querySelector('.login-button').disabled = true;
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('client-info').style.display = 'none';
+            inputs[0].focus();
+        }
+
+        // Dashboard functionality
+        function showTab(tabName) {
+            document.getElementById('portfolios-tab').classList.add('hidden');
+            document.getElementById('insights-tab').classList.add('hidden');
+            document.getElementById('recommendations-tab').classList.add('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            event.target.classList.add('active');
+        }
+
+        function filterPortfolios(searchTerm) {
+            const portfolios = document.querySelectorAll('.portfolio-card');
+            const term = searchTerm.toLowerCase();
+            
+            portfolios.forEach(portfolio => {
+                const clientName = portfolio.querySelector('.client-name').textContent.toLowerCase();
+                const stockSymbols = Array.from(portfolio.querySelectorAll('.stock-symbol')).map(el => el.textContent.toLowerCase());
+                const stockNames = Array.from(portfolio.querySelectorAll('.stock-name')).map(el => el.textContent.toLowerCase());
+                
+                const matches = clientName.includes(term) || 
+                               stockSymbols.some(symbol => symbol.includes(term)) ||
+                               stockNames.some(name => name.includes(term));
+                
+                portfolio.style.display = matches ? 'block' : 'none';
+            });
+        }
+
+        function filterByValue(category) {
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            
+            const portfolios = document.querySelectorAll('.portfolio-card');
+            
+            portfolios.forEach(portfolio => {
+                if (category === 'all') {
+                    portfolio.style.display = 'block';
+                } else {
+                    const portfolioCategory = portfolio.getAttribute('data-category');
+                    portfolio.style.display = portfolioCategory === category ? 'block' : 'none';
+                }
+            });
+        }
+
+        function updatePrices() {
+            const prices = document.querySelectorAll('.stock-price');
+            const changes = document.querySelectorAll('.stock-change');
+            
+            prices.forEach((price, index) => {
+                if (Math.random() > 0.7) {
+                    const currentPrice = parseFloat(price.textContent.replace('৳', '').replace(',', ''));
+                    const changePercent = (Math.random() - 0.5) * 4;
+                    const newPrice = currentPrice * (1 + changePercent / 100);
+                    
+                    price.textContent = '৳' + newPrice.toFixed(2);
+                    
+                    if (changes[index]) {
+                        const changeText = (changePercent >= 0 ? '+' : '') + changePercent.toFixed(1) + '%';
+                        changes[index].textContent = changeText;
+                        changes[index].className = 'stock-change ' + (changePercent >= 0 ? 'positive' : 'negative');
+                        price.className = 'stock-price ' + (changePercent >= 0 ? 'positive' : 'negative');
+                    }
+                }
+            });
+        }
+
+        // Initialize app
+        window.onload = function() {
+            document.querySelectorAll('.code-digit')[0].focus();
+        };
+
+        setInterval(updatePrices, 10000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987e675704ff7e63',t:'MTc1OTM0NzMzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+    
+  </body>
+  
+</html>
